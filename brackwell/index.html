@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brackwell Plumbing &amp; Heating — Leeds</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0f1b24; --ink-2:#3b4a55; --line:#dfe3e6; --paper:#f6f4ef;
+    --accent:#e2572b; --accent-ink:#fff; --deep:#12303f;
+  }
+  *{box-sizing:border-box;margin:0}
+  body{font:16px/1.55 Inter,system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+  h1,h2,h3{font-family:Archivo,sans-serif;letter-spacing:-.02em;line-height:1.05}
+
+  /* top bar */
+  .bar{background:var(--deep);color:#c9d6dd;font-size:13px}
+  .bar .wrap{display:flex;justify-content:space-between;padding-top:9px;padding-bottom:9px}
+  .bar b{color:#fff;font-weight:600}
+
+  header{border-bottom:1px solid var(--line);background:var(--paper)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+  .logo{display:flex;align-items:center;gap:10px;font:800 19px Archivo,sans-serif;letter-spacing:-.02em}
+  .logo svg{width:30px;height:30px}
+  nav{display:flex;gap:30px;font-weight:500;font-size:15px;color:var(--ink-2)}
+  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:var(--accent-ink);font-weight:600;padding:13px 20px;border-radius:4px;font-size:15px}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+
+  /* hero */
+  .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;padding:72px 0 80px;align-items:center}
+  .eyebrow{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
+  .hero h1{font-size:56px;font-weight:800;margin-bottom:22px}
+  .hero p{font-size:19px;color:var(--ink-2);max-width:30em;margin-bottom:32px}
+  .ctas{display:flex;gap:12px;margin-bottom:40px}
+  .proof{display:flex;gap:36px;border-top:1px solid var(--line);padding-top:24px}
+  .proof div{font-size:13px;color:var(--ink-2)}
+  .proof strong{display:block;font:800 26px Archivo,sans-serif;color:var(--ink)}
+
+  .panel{background:var(--deep);color:#fff;border-radius:6px;padding:34px;position:relative;overflow:hidden}
+  .panel::after{content:"";position:absolute;right:-90px;top:-90px;width:220px;height:220px;border:36px solid var(--accent);border-radius:50%;opacity:.9}
+  .panel h3{font-size:24px;margin-bottom:6px;position:relative;z-index:1}
+  .panel p{color:#b8c7cf;font-size:15px;margin-bottom:24px;position:relative;z-index:1}
+  .panel>*{position:relative;z-index:1}
+  .field{display:block;background:#fff;color:#7a8790;border-radius:4px;padding:13px 14px;font-size:15px;margin-bottom:10px}
+  .panel .btn{width:100%;justify-content:center;margin-top:6px}
+  .panel small{display:block;margin-top:14px;color:#8fa4b0;font-size:12.5px}
+
+  /* services */
+  .services{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:80px 0}
+  .head{display:flex;justify-content:space-between;align-items:end;margin-bottom:44px}
+  .head h2{font-size:40px;font-weight:800;max-width:14em}
+  .head p{color:var(--ink-2);max-width:26em}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink)}
+  .svc{padding:28px 24px 30px 0;border-right:1px solid var(--line)}
+  .svc + .svc{padding-left:24px}
+  .svc:last-child{border-right:0}
+  .svc svg{width:30px;height:30px;color:var(--accent);margin-bottom:18px}
+  .svc h3{font-size:20px;margin-bottom:8px}
+  .svc p{font-size:15px;color:var(--ink-2)}
+  .svc span{display:block;margin-top:14px;font-weight:600;font-size:14px}
+
+  /* areas strip */
+  .strip{padding:56px 32px;display:grid;grid-template-columns:1fr 2fr;gap:40px;align-items:center}
+  .strip h3{font-size:26px}
+  .areas{display:flex;flex-wrap:wrap;gap:8px}
+  .areas span{border:1px solid var(--line);background:#fff;padding:7px 13px;border-radius:3px;font-size:14px}
+  @media (max-width:760px){
+    .wrap{padding:0 20px}
+    .bar .wrap span:first-child{display:none}
+    .bar .wrap{justify-content:center}
+    nav{display:none}
+    header .wrap{height:64px}
+    .btn{padding:11px 16px}
+    .hero{grid-template-columns:1fr;gap:36px;padding:40px 0 48px}
+    .hero h1{font-size:40px}
+    .hero p{font-size:17px}
+    .ctas{flex-direction:column}
+    .ctas .btn{justify-content:center}
+    .proof{gap:20px}
+    .proof strong{font-size:22px}
+    .head{flex-direction:column;align-items:start;gap:12px}
+    .head h2{font-size:30px}
+    .grid{grid-template-columns:1fr}
+    .svc,.svc + .svc{padding:24px 0;border-right:0;border-bottom:1px solid var(--line)}
+    .strip{grid-template-columns:1fr;padding:40px 20px;gap:18px}
+  }
+</style>
+</head>
+<body>
+<a href="../" style="position:fixed;left:16px;bottom:16px;z-index:9999;background:#0c0c0b;color:#f3f1ea;font:500 13px/1 Inter,system-ui,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.25)">&larr; Concept site by Huw Griffiths (fictional business)</a>
+<div class="bar"><div class="wrap"><span>Gas Safe registered engineers · Fully insured</span><span>24/7 emergency line: <b>0113 496 0721</b></span></div></div>
+
+<header><div class="wrap">
+  <a class="logo" href="#"><svg viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="4" fill="#12303f"/><path d="M9 22V12a3 3 0 0 1 3-3h4a3 3 0 0 1 3 3v2h4" stroke="#e2572b" stroke-width="3" stroke-linecap="round"/><circle cx="9" cy="23" r="2.2" fill="#fff"/></svg>Brackwell</a>
+  <nav><a href="#">Services</a><a href="#">Boilers</a><a href="#">Areas</a><a href="#">Reviews</a><a href="#">Contact</a></nav>
+  <a class="btn" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call now</a>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Plumbing &amp; heating · Leeds</div>
+      <h1>Leaks fixed today. Boilers fitted this week.</h1>
+      <p>Local engineers for repairs, boiler installs and bathroom plumbing across Leeds. Fixed quotes before we start, no call-out surprises.</p>
+      <div class="ctas"><a class="btn" href="#">Get a free quote</a><a class="btn ghost" href="#">See our prices</a></div>
+      <div class="proof">
+        <div><strong>4.9/5</strong>Customer rating</div>
+        <div><strong>60 min</strong>Emergency response</div>
+        <div><strong>10 yr</strong>Boiler warranty</div>
+      </div>
+    </div>
+    <aside class="panel">
+      <h3>Book an engineer</h3>
+      <p>Tell us what's wrong. We'll reply within the hour.</p>
+      <span class="field">Your name</span>
+      <span class="field">Phone number</span>
+      <span class="field">Postcode</span>
+      <span class="field">What do you need help with?</span>
+      <a class="btn" href="#">Request a callback</a>
+      <small>Mon–Sat 7am–8pm · Emergencies 24/7</small>
+    </aside>
+  </section>
+</main>
+
+<section class="services"><div class="wrap">
+  <div class="head"><h2>Everything water and heat, handled.</h2><p>One team for the jobs most homes need, with clear prices up front.</p></div>
+  <div class="grid">
+    <div class="svc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg><h3>Leaks &amp; repairs</h3><p>Burst pipes, dripping taps, blocked drains and failed valves.</p><span>From £65 →</span></div>
+    <div class="svc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 16h6"/><circle cx="12" cy="12" r="1.5"/></svg><h3>Boiler installs</h3><p>A-rated combi and system boilers, fitted with a 10-year warranty.</p><span>From £1,895 →</span></div>
+    <div class="svc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h16v3a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-3zM6 12V6a2 2 0 0 1 4 0"/></svg><h3>Bathrooms</h3><p>Showers, baths and full bathroom plumbing, first fix to finish.</p><span>From £450 →</span></div>
+    <div class="svc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v4M5.6 5.6l2.8 2.8M3 12h4M18.4 5.6l-2.8 2.8M21 12h-4"/><circle cx="12" cy="14" r="5"/></svg><h3>Servicing</h3><p>Annual boiler service and landlord gas safety certificates.</p><span>From £79 →</span></div>
+  </div>
+</div></section>
+
+<div class="wrap strip">
+  <h3>Covering Leeds and surrounding areas</h3>
+  <div class="areas"><span>Headingley</span><span>Roundhay</span><span>Chapel Allerton</span><span>Horsforth</span><span>Kirkstall</span><span>Morley</span><span>Pudsey</span><span>Garforth</span><span>Rothwell</span></div>
+</div>
+</body>
+</html>

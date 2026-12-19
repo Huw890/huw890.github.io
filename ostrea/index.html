@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ostrea Studio — Interior Design, Bath</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1c1b1a; --ink-2:#6b6864; --ink-3:#a19d97;
+  --line:rgba(28,27,26,.09); --bg:#fbfaf8; --white:#fff;
+  --ease:cubic-bezier(.22,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:300 16px/1.6 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.serif{font-family:"Instrument Serif",serif;font-weight:400}
+.it{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+.label{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-2);font-weight:400}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .5s var(--ease),backdrop-filter .5s}
+.nav.solid{background:rgba(251,250,248,.72);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:78px}
+.logo{font-size:22px;letter-spacing:-.02em;font-weight:400}
+.logo sup{font-size:11px;margin-left:1px}
+.nav ul{display:flex;gap:34px;list-style:none;font-size:14px;font-weight:400}
+.nav ul a{position:relative}
+.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+.nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
+.menu{width:40px;height:40px;border-radius:50%;background:var(--ink);display:grid;place-items:center;margin-left:28px}
+.menu i{display:block;width:4px;height:4px;border-radius:50%;background:#fff;box-shadow:-7px 0 0 #fff}
+.nav-r{display:flex;align-items:center}
+
+/* ---------- hero ---------- */
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;display:grid;place-items:center;text-align:center}
+#waves{position:absolute;inset:0;width:100%;height:100%}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:180px;background:linear-gradient(to bottom,rgba(251,250,248,0),var(--bg));pointer-events:none}
+.hero-in{position:relative;z-index:2;padding-top:30px}
+.hero .label{display:block;margin-bottom:26px}
+.hero h1{font-weight:300;line-height:.92;letter-spacing:-.045em}
+.hero h1 .l1{display:block;font-size:clamp(64px,9vw,138px);font-family:"Instrument Serif",serif;font-style:italic;letter-spacing:-.03em}
+.hero h1 .l2{display:block;font-size:clamp(58px,8.2vw,124px)}
+.line{display:block;overflow:hidden;padding-bottom:.16em;margin-bottom:-.12em}
+.line > span{display:inline-block;transform:translateY(105%);transition:transform 1.4s var(--ease)}
+.loaded .line > span{transform:none}
+.loaded .line:nth-child(2) > span{transition-delay:.12s}
+.pill{display:inline-flex;align-items:center;gap:10px;margin-top:38px;background:var(--white);border-radius:99px;padding:12px 14px 12px 22px;font-size:13.5px;font-weight:400;box-shadow:0 1px 0 rgba(0,0,0,.04),0 10px 30px -10px rgba(0,0,0,.12);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.pill b{width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:400;font-size:13px;transition:transform .5s var(--ease)}
+.pill:hover{transform:translateY(-2px);box-shadow:0 1px 0 rgba(0,0,0,.04),0 18px 40px -12px rgba(0,0,0,.18)}
+.pill:hover b{transform:rotate(-45deg)}
+.fade{opacity:0;transform:translateY(14px);transition:opacity 1.2s var(--ease) .5s,transform 1.2s var(--ease) .5s}
+.loaded .fade{opacity:1;transform:none}
+.orb{position:absolute;z-index:1;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0,#f3f1ee 38%,#d9d5cf 75%,#cfcac3 100%);box-shadow:inset -10px -14px 30px rgba(0,0,0,.06),0 30px 60px -20px rgba(80,70,60,.25);animation:float 9s ease-in-out infinite}
+.orb.a{width:120px;height:120px;right:13%;top:22%}
+.orb.b{width:54px;height:54px;left:14%;bottom:24%;animation-duration:11s;animation-delay:-3s}
+@keyframes float{50%{transform:translateY(-18px)}}
+.hero-foot{position:absolute;z-index:3;left:0;right:0;bottom:30px}
+.hero-foot .wrap{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--ink-2)}
+.scroll{display:flex;align-items:center;gap:12px}
+.scroll i{width:1px;height:38px;background:var(--line);position:relative;overflow:hidden}
+.scroll i::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:var(--ink);animation:drip 2.2s var(--ease) infinite}
+@keyframes drip{to{top:110%}}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(34px);transition:opacity 1.3s var(--ease),transform 1.3s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+
+section{position:relative}
+.pad{padding:150px 0}
+
+/* ---------- statement ---------- */
+.statement{font-size:clamp(30px,3.6vw,50px);line-height:1.18;letter-spacing:-.025em;font-weight:300;max-width:22em}
+.statement .it{font-size:1.08em}
+.statement .w{opacity:.14;transition:opacity .6s}
+.statement .w.on{opacity:1}
+
+/* ---------- about ---------- */
+.about{display:grid;grid-template-columns:5fr 6fr;gap:110px;align-items:center}
+.arch{position:relative;aspect-ratio:4/5;border-radius:999px 999px 6px 6px;overflow:hidden;background:linear-gradient(180deg,#e9e4dd 0%,#f4f1ec 55%,#ebe6df 100%)}
+.arch .sun{position:absolute;width:46%;aspect-ratio:1;border-radius:50%;left:27%;top:16%;background:radial-gradient(circle at 35% 30%,#fff,#efebe5 60%,#ddd7cf);box-shadow:0 40px 80px -30px rgba(90,75,60,.35)}
+.arch .step{position:absolute;left:0;right:0;height:9%;background:linear-gradient(#fdfcfa,#ece8e2);box-shadow:0 -1px 0 rgba(0,0,0,.03)}
+.arch .s1{bottom:0}.arch .s2{bottom:9%;left:12%;right:12%}.arch .s3{bottom:18%;left:24%;right:24%}
+.arch figcaption{position:absolute;left:24px;bottom:22px;font-size:12px;color:var(--ink-2);z-index:2}
+.about h2{font-size:clamp(42px,4.4vw,64px);line-height:1;letter-spacing:-.035em;font-weight:300;margin:22px 0 28px}
+.about p{color:var(--ink-2);font-size:17px;max-width:32em;margin-bottom:18px}
+.sig{font-family:"Instrument Serif",serif;font-style:italic;font-size:34px;margin-top:20px;color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:48px;border-top:1px solid var(--line)}
+.stats div{padding-top:22px}
+.stats strong{display:block;font-family:"Instrument Serif",serif;font-weight:400;font-size:46px;line-height:1;letter-spacing:-.02em}
+.stats span{font-size:13px;color:var(--ink-2)}
+
+/* ---------- services ---------- */
+.sec-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:64px;gap:40px}
+.sec-head h2{font-size:clamp(42px,4.6vw,68px);line-height:1;letter-spacing:-.035em;font-weight:300}
+.sec-head p{color:var(--ink-2);max-width:24em}
+.svc{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:80px 1fr 1.1fr 40px;gap:30px;align-items:center;padding:34px 0;border-bottom:1px solid var(--line);transition:padding .6s var(--ease)}
+.row .n{font-size:12px;color:var(--ink-3)}
+.row h3{font-size:clamp(28px,2.6vw,38px);font-weight:300;letter-spacing:-.025em;transition:transform .6s var(--ease)}
+.row p{color:var(--ink-2);font-size:15px}
+.row .arr{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:14px;transition:background .5s var(--ease),color .5s,transform .6s var(--ease)}
+.row:hover{padding:44px 0}
+.row:hover h3{transform:translateX(10px)}
+.row:hover .arr{background:var(--ink);color:#fff;transform:rotate(-45deg)}
+
+/* ---------- work ---------- */
+.work{display:grid;grid-template-columns:1.25fr 1fr;gap:28px}
+.card{display:block}
+.card .img{position:relative;border-radius:6px;overflow:hidden;aspect-ratio:4/3;background:#efebe5}
+.card.tall .img{aspect-ratio:4/5}
+.card .img > div{position:absolute;inset:0;transition:transform 1.6s var(--ease)}
+.card:hover .img > div{transform:scale(1.04)}
+.card .meta{display:flex;justify-content:space-between;margin-top:16px;font-size:14px}
+.card .meta span{color:var(--ink-2)}
+.col{display:flex;flex-direction:column;gap:28px}
+.sc1{background:linear-gradient(180deg,#ebe6df,#f6f3ee 60%,#e5dfd7)}
+.sc1::before{content:"";position:absolute;left:12%;bottom:0;width:26%;height:70%;border-radius:999px 999px 0 0;background:linear-gradient(#f9f7f3,#e7e1d9);box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
+.sc1::after{content:"";position:absolute;right:14%;bottom:12%;width:30%;aspect-ratio:1.6;border-radius:50%;background:radial-gradient(circle at 40% 30%,#fff,#e4dfd8 70%);box-shadow:0 30px 50px -20px rgba(80,65,50,.3)}
+.sc2{background:linear-gradient(160deg,#f4f2ef,#e6e2dc)}
+.sc2::before{content:"";position:absolute;inset:18% 22% 0;border-radius:999px 999px 0 0;background:linear-gradient(180deg,#dcd7d0,#f7f5f1)}
+.sc2::after{content:"";position:absolute;left:50%;top:34%;width:22%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ece8e2 65%,#d8d2ca);box-shadow:0 26px 40px -16px rgba(80,65,50,.35)}
+.sc3{background:repeating-linear-gradient(100deg,#f7f5f2 0 22px,#ece8e2 22px 23px,#f3f0ec 23px 46px)}
+.sc3::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(#f2efea,#e2ddd5)}
+
+/* ---------- reviews ---------- */
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.rev{background:var(--white);border-radius:6px;padding:38px 34px 32px;box-shadow:0 1px 0 rgba(0,0,0,.03),0 24px 50px -30px rgba(60,50,40,.18);display:flex;flex-direction:column;transition:transform .7s var(--ease),box-shadow .7s var(--ease)}
+.rev:hover{transform:translateY(-6px);box-shadow:0 1px 0 rgba(0,0,0,.03),0 34px 60px -30px rgba(60,50,40,.26)}
+.stars{display:flex;gap:3px;margin-bottom:24px}
+.stars svg{width:14px;height:14px;fill:var(--ink)}
+.rev blockquote{font-family:"Instrument Serif",serif;font-size:25px;line-height:1.25;letter-spacing:-.01em;flex:1}
+.who{display:flex;align-items:center;gap:12px;margin-top:30px;padding-top:22px;border-top:1px solid var(--line);font-size:14px}
+.who i{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#ece8e2,#d9d3cb);display:grid;place-items:center;font-style:normal;font-size:12px;color:var(--ink-2)}
+.who span{display:block;color:var(--ink-2);font-size:12.5px}
+.score{display:flex;align-items:baseline;gap:14px}
+.score strong{font-family:"Instrument Serif",serif;font-weight:400;font-size:72px;line-height:1;letter-spacing:-.03em}
+
+/* ---------- references ---------- */
+.refs{border-top:1px solid var(--line)}
+.ref{display:grid;grid-template-columns:1.1fr 1fr 1.3fr 90px;gap:30px;padding:26px 0;border-bottom:1px solid var(--line);font-size:15px;align-items:baseline;transition:background .5s}
+.ref strong{font-weight:400;font-size:19px;letter-spacing:-.01em}
+.ref span{color:var(--ink-2)}
+.ref em{font-family:"Instrument Serif",serif;font-size:19px;color:var(--ink)}
+.ref .y{text-align:right;color:var(--ink-3);font-size:13px}
+.marquee{overflow:hidden;padding:70px 0 0;mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marquee div{display:flex;gap:70px;width:max-content;animation:mq 38s linear infinite}
+.marquee span{font-family:"Instrument Serif",serif;font-size:40px;color:var(--ink-3);white-space:nowrap;letter-spacing:-.01em}
+.marquee span:nth-child(odd){font-style:italic}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- contact ---------- */
+.cta{text-align:center;overflow:hidden}
+.cta h2{font-size:clamp(56px,8vw,128px);line-height:.92;letter-spacing:-.045em;font-weight:300}
+.cta h2 .it{letter-spacing:-.02em}
+.cta p{color:var(--ink-2);margin:26px auto 0;max-width:28em}
+footer{border-top:1px solid var(--line);padding:30px 0;font-size:12.5px;color:var(--ink-2)}
+footer .wrap{display:flex;justify-content:space-between}
+
+@media (max-width:860px){
+  .wrap{padding:0 22px}
+  .nav ul{display:none}
+  .nav .wrap{height:66px}
+  .pad{padding:96px 0}
+  .orb.a{width:70px;height:70px;right:8%;top:16%}
+  .about{grid-template-columns:1fr;gap:56px}
+  .arch{max-width:420px}
+  .sec-head{flex-direction:column;align-items:start;margin-bottom:40px;gap:16px}
+  .row{grid-template-columns:44px 1fr 40px;gap:14px;padding:26px 0}
+  .row p{display:none}
+  .row:hover{padding:26px 0}
+  .work{grid-template-columns:1fr}
+  .reviews{grid-template-columns:1fr}
+  .ref{grid-template-columns:1fr;gap:4px;padding:22px 0}
+  .ref .y{text-align:left}
+  .marquee span{font-size:30px}
+  .hero-foot .wrap span:last-child{display:none}
+  footer .wrap{flex-direction:column;gap:6px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv,.fade,.line > span{opacity:1;transform:none}
+  .statement .w{opacity:1}
+}
+</style>
+</head>
+<body>
+<a href="../" style="position:fixed;left:16px;bottom:16px;z-index:9999;background:#0c0c0b;color:#f3f1ea;font:500 13px/1 Inter,system-ui,sans-serif;padding:10px 14px;border-radius:999px;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.25)">&larr; Concept site by Huw Griffiths (fictional business)</a>
+
+<header class="nav" id="nav"><div class="wrap">
+  <a class="logo" href="#top">ostrea studio<sup>°</sup></a>
+  <div class="nav-r">
+    <ul><li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="#work">Work</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#contact">Contact</a></li></ul>
+    <a class="menu" href="#contact" aria-label="Menu"><i></i></a>
+  </div>
+</div></header>
+
+<section class="hero" id="top">
+  <svg id="waves" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f1efec"/></linearGradient>
+      <filter id="sh" x="-10%" y="-20%" width="120%" height="160%"><feDropShadow dx="0" dy="-6" stdDeviation="9" flood-color="#6b5e50" flood-opacity=".13"/></filter>
+    </defs>
+    <g id="wg"></g>
+  </svg>
+  <div class="orb a"></div><div class="orb b"></div>
+  <div class="hero-in">
+    <span class="label fade">Interior design studio · Bath, UK</span>
+    <h1>
+      <span class="line l1"><span>Designing calm</span></span>
+      <span class="line l2"><span>into every room</span></span>
+    </h1>
+    <a class="pill fade" href="#work">View our work <b>→</b></a>
+  </div>
+  <div class="hero-foot fade"><div class="wrap"><span class="scroll"><i></i>Scroll</span><span>Residential &amp; boutique hospitality</span><span>©2026</span></div></div>
+</section>
+
+<section class="pad"><div class="wrap">
+  <span class="label rv">( Studio )</span>
+  <p class="statement" id="statement" style="margin-top:34px">We shape quiet, light-filled rooms that feel <span class="it">effortless</span> to live in. Soft materials, honest craft and space to breathe, designed around the way you actually spend your days.</p>
+</div></section>
+
+<section class="pad" id="about" style="padding-top:40px"><div class="wrap about">
+  <figure class="arch rv">
+    <div class="sun"></div><div class="step s3"></div><div class="step s2"></div><div class="step s1"></div>
+    <figcaption>Elena Hart, founder</figcaption>
+  </figure>
+  <div>
+    <span class="label rv">( About me )</span>
+    <h2 class="rv d1">Hi, I'm Elena. I design homes that <span class="it">slow you down.</span></h2>
+    <p class="rv d2">After eight years at London architecture practices, I started Ostrea in 2019 to work closer to the people I design for. Every project begins at your kitchen table, not on a mood board.</p>
+    <p class="rv d2">I work with a small, trusted circle of local makers, joiners and stone masons, so what's drawn is what gets built, on time and on budget.</p>
+    <div class="sig rv d3">Elena Hart</div>
+    <div class="stats rv d3">
+      <div><strong data-count="140">0</strong><span>Rooms completed</span></div>
+      <div><strong data-count="7">0</strong><span>Years in practice</span></div>
+      <div><strong data-count="98" data-suffix="%">0</strong><span>Clients who refer us</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="pad" id="services" style="background:var(--white)"><div class="wrap">
+  <div class="sec-head">
+    <h2 class="rv">What I <span class="it">do</span></h2>
+    <p class="rv d1">Four ways to work together, from a single room refresh to a full renovation managed start to finish.</p>
+  </div>
+  <div class="svc">
+    <a class="row rv" href="#contact"><span class="n">01</span><h3>Full interior design</h3><p>Concept, layouts, materials, lighting and furniture for the whole home.</p><span class="arr">→</span></a>
+    <a class="row rv" href="#contact"><span class="n">02</span><h3>Kitchens &amp; bathrooms</h3><p>Bespoke joinery and stone, drawn to the millimetre and built locally.</p><span class="arr">→</span></a>
+    <a class="row rv" href="#contact"><span class="n">03</span><h3>Single room styling</h3><p>A fast, focused refresh with a shoppable plan you can follow yourself.</p><span class="arr">→</span></a>
+    <a class="row rv" href="#contact"><span class="n">04</span><h3>Project management</h3><p>I run the trades, the schedule and the snagging so you don't have to.</p><span class="arr">→</span></a>
+  </div>
+</div></section>
+
+<section class="pad" id="work"><div class="wrap">
+  <div class="sec-head">
+    <h2 class="rv">Selected <span class="it">work</span></h2>
+    <p class="rv d1">A few recent homes across Bath, Bristol and the Cotswolds.</p>
+  </div>
+  <div class="work">
+    <a class="card tall rv" href="#contact"><div class="img"><div class="sc1"></div></div><div class="meta">The Lansdown House<span>Full renovation · 2026</span></div></a>
+    <div class="col">
+      <a class="card rv d1" href="#contact"><div class="img"><div class="sc2"></div></div><div class="meta">Widcombe Mews<span>Kitchen · 2025</span></div></a>
+      <a class="card rv d2" href="#contact"><div class="img"><div class="sc3"></div></div><div class="meta">Clifton Loft<span>Living spaces · 2025</span></div></a>
+    </div>
+  </div>
+</div></section>
+
+<section class="pad" id="reviews" style="background:linear-gradient(var(--bg),#f4f2ee)"><div class="wrap">
+  <div class="sec-head">
+    <h2 class="rv">Kind <span class="it">words</span></h2>
+    <div class="score rv d1"><strong>4.9</strong><span class="label">Average from 62 reviews</span></div>
+  </div>
+  <div class="reviews">
+    <figure class="rev rv"><div class="stars">★★★★★</div><blockquote>“Elena understood how we live better than we did. The house finally feels like ours.”</blockquote><figcaption class="who"><i>SM</i><div>Sophie &amp; Mark R.<span>Lansdown, Bath</span></div></figcaption></figure>
+    <figure class="rev rv d1"><div class="stars">★★★★★</div><blockquote>“Calm, organised and completely honest about budget. Finished a week early.”</blockquote><figcaption class="who"><i>JT</i><div>James T.<span>Widcombe, Bath</span></div></figcaption></figure>
+    <figure class="rev rv d2"><div class="stars">★★★★★</div><blockquote>“Every detail was considered. Guests ask who designed it every single time.”</blockquote><figcaption class="who"><i>AP</i><div>Amara P.<span>Clifton, Bristol</span></div></figcaption></figure>
+  </div>
+</div></section>
+
+<section class="pad" id="references" style="background:#f4f2ee;padding-top:40px"><div class="wrap">
+  <div class="sec-head">
+    <h2 class="rv">References</h2>
+    <p class="rv d1">Past clients happy to speak with you before you commit. Contact details shared on request.</p>
+  </div>
+  <div class="refs">
+    <div class="ref rv"><strong>Sophie &amp; Mark Reed</strong><span>Private residence, Bath</span><em>“Would hire again tomorrow.”</em><span class="y">2026</span></div>
+    <div class="ref rv"><strong>The Pulteney Rooms</strong><span>Boutique hotel, 12 suites</span><em>“Bookings up the season we reopened.”</em><span class="y">2025</span></div>
+    <div class="ref rv"><strong>James Thornton</strong><span>Kitchen &amp; dining, Widcombe</span><em>“On time, on budget, no drama.”</em><span class="y">2025</span></div>
+    <div class="ref rv"><strong>Amara Patel</strong><span>Loft conversion, Clifton</span><em>“Turned a dark attic into our favourite room.”</em><span class="y">2025</span></div>
+    <div class="ref rv"><strong>Hollins &amp; Vale Architects</strong><span>Design partner, 6 projects</span><em>“Our first call for interiors.”</em><span class="y">2024</span></div>
+  </div>
+  <div class="marquee" aria-hidden="true"><div>
+    <span>Bath Living</span><span>The Pulteney Rooms</span><span>Hollins &amp; Vale</span><span>Cotswold Homes</span><span>Clifton Studio</span><span>Stone &amp; Grain</span>
+    <span>Bath Living</span><span>The Pulteney Rooms</span><span>Hollins &amp; Vale</span><span>Cotswold Homes</span><span>Clifton Studio</span><span>Stone &amp; Grain</span>
+  </div></div>
+</div></section>
+
+<section class="pad cta" id="contact"><div class="wrap">
+  <span class="label rv">( Start a project )</span>
+  <h2 class="rv d1" style="margin-top:26px"><span class="it">Let's make</span><br>something calm.</h2>
+  <p class="rv d2">Tell me about your space. I reply to every enquiry personally within two working days.</p>
+  <a class="pill rv d3" href="#contact">hello@ostrea.studio <b>→</b></a>
+</div></section>
+
+<footer><div class="wrap"><span>Ostrea Studio · Interior design, Bath</span><span>Demo website · ©2026</span></div></footer>
+
+<script>
+// ---- flowing white waves ----
+(() => {
+  const svg = document.getElementById('waves'), g = document.getElementById('wg');
+  const N = 18, NS = 'http://www.w3.org/2000/svg', paths = [];
+  for (let i = 0; i < N; i++) {
+    const p = document.createElementNS(NS, 'path');
+    p.setAttribute('fill', 'url(#g)'); p.setAttribute('filter', 'url(#sh)');
+    g.appendChild(p); paths.push(p);
+  }
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W, H;
+  const size = () => { W = svg.clientWidth; H = svg.clientHeight; svg.setAttribute('viewBox', `0 0 ${W} ${H}`); };
+  size(); addEventListener('resize', size);
+  const draw = t => {
+    for (let i = 0; i < N; i++) {
+      const k = i / (N - 1);
+      const y0 = H * (0.02 + k * 1.02);
+      const ph = t * 0.00018 + i * 0.32;
+      const a = Math.sin(ph) * H * 0.06 + H * 0.26;
+      const b = Math.cos(ph * 0.8 + 1.3) * H * 0.07 - H * 0.30;
+      const c = Math.sin(ph * 0.6 + 2.1) * H * 0.05;
+      paths[i].setAttribute('d',
+        `M ${-W*0.1} ${y0 + c} C ${W*0.30} ${y0 + a}, ${W*0.58} ${y0 + b}, ${W*1.1} ${y0 - H*0.10 + c} L ${W*1.1} ${H+20} L ${-W*0.1} ${H+20} Z`);
+    }
+    if (!reduce) requestAnimationFrame(draw);
+  };
+  requestAnimationFrame(draw);
+})();
+
+// ---- screenshot mode (?shot) ----
+if (location.search.includes('shot')) {
+  const st = document.createElement('style');
+  st.textContent = '*,*::before,*::after{transition:none!important;animation-play-state:paused!important}.rv,.fade{opacity:1!important;transform:none!important}.line>span{transform:none!important}.statement .w{opacity:1!important}';
+  document.head.append(st);
+  document.querySelectorAll('[data-count]').forEach(e => e.textContent = e.dataset.count + (e.dataset.suffix || ''));
+  const target = new URLSearchParams(location.search).get('s');
+  if (target) { document.documentElement.style.scrollBehavior = 'auto'; addEventListener('load', () => { document.getElementById(target).scrollIntoView(); document.getElementById('nav').classList.add('solid'); }); }
+}
+// ---- load-in ----
+addEventListener('load', () => requestAnimationFrame(() => document.body.classList.add('loaded')));
+setTimeout(() => document.body.classList.add('loaded'), 900);
+
+// ---- nav background ----
+const nav = document.getElementById('nav');
+addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > 40), { passive: true });
+
+// ---- reveal on scroll ----
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('in'); io.unobserve(e.target);
+  e.target.querySelectorAll?.('[data-count]').forEach(count);
+}), { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+// ---- counters ----
+function count(el) {
+  if (location.search.includes('shot')) return;
+  const end = +el.dataset.count, suf = el.dataset.suffix || '', t0 = performance.now(), d = 1600;
+  const step = t => { const p = Math.min((t - t0) / d, 1), e = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.round(end * e) + suf; if (p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+
+// ---- statement words light up as you scroll ----
+(() => {
+  const st = document.getElementById('statement');
+  const walk = n => [...n.childNodes].forEach(c => {
+    if (c.nodeType === 3) {
+      const f = document.createDocumentFragment();
+      c.textContent.split(/(\s+)/).forEach(w => {
+        if (!w.trim()) { f.append(w); return; }
+        const s = document.createElement('span'); s.className = 'w'; s.textContent = w; f.append(s);
+      });
+      c.replaceWith(f);
+    } else walk(c);
+  });
+  walk(st);
+  const words = st.querySelectorAll('.w');
+  const upd = () => {
+    const r = st.getBoundingClientRect(), vh = innerHeight;
+    const p = Math.min(Math.max((vh * 0.85 - r.top) / (r.height + vh * 0.35), 0), 1);
+    const n = Math.round(p * words.length);
+    words.forEach((w, i) => w.classList.toggle('on', i < n));
+  };
+  addEventListener('scroll', upd, { passive: true }); upd();
+})();
+
+// stars as SVG
+document.querySelectorAll('.stars').forEach(s => {
+  s.innerHTML = '<svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></svg>'.repeat(5);
+  s.setAttribute('aria-label', '5 out of 5 stars');
+});
+</script>
+</body>
+</html>
